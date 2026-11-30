@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Montrack Design System Tokens
+   Source of truth: design.md (v1.0)
+   ========================================================================== */
+
+:root {
+  /* Colours */
+  --color-primary: #0170D1;
+  --color-hero-mid: #017EDD;
+  --color-hero-sky-400: #1091E9;
+  --color-hero-sky-500: #4CB7F7;
+  --color-hero-sky-300: #A0DDFF;
+  --color-hero-sky-100: #DCF3FF;
+  --color-hero-sky-50: #F7FCFF;
+
+  --color-accent: #00A5FF;
+  --color-accent-hover: #0096E8;
+  --color-accent-active: #0087D0;
+  --color-accent-highlight: #53C2FF;
+
+  --color-background: #FFFFFF;
+  --color-surface: #F0F1F3;
+  --color-text-primary: #11181C;
+  --color-text-secondary: #363A40;
+  --color-text-muted: #70757E;
+  --color-text-slate: #62748E;
+  --color-text-on-hero: #FFFFFF;
+  --color-text-on-hero-muted: rgba(255, 255, 255, 0.86);
+  --color-border: #E6E8EB;
+
+  /* Glass & Halos */
+  --color-glass-fill: rgba(255, 255, 255, 0.10);
+  --color-glass-fill-hover: rgba(255, 255, 255, 0.16);
+  --color-glass-border: rgba(255, 255, 255, 0.40);
+  --color-halo-ring: rgba(255, 255, 255, 0.14);
+
+  /* Gradients */
+  --gradient-hero-sky: linear-gradient(
+    180deg,
+    #0170D1 0%,
+    #0170D1 20%,
+    #017EDD 31%,
+    #1091E9 42%,
+    #4CB7F7 52%,
+    #A0DDFF 62%,
+    #DCF3FF 73%,
+    #F7FCFF 83%,
+    #FFFFFF 100%
+  );
+
+  /* Typography */
+  --font-family-display: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+
+  --text-display: clamp(2.375rem, 1.35rem + 4.2vw, 4rem); /* ~38px -> 64px */
+  --text-body: 1rem;       /* 16px */
+  --text-nav: 0.9375rem;   /* 15px */
+  --text-btn: 0.875rem;    /* 14px */
+
+  --leading-display: 1.125; /* 72/64 */
+  --leading-body: 1.6;
+  --tracking-display: -0.04em;
+  --tracking-normal: 0;
+
+  /* Spacing (8px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 80px;
+  --space-11: 96px;
+  --space-12: 128px;
+
+  /* Layout */
+  --container-max: 1200px;
+  --container-pad: clamp(20px, 5vw, 120px);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows & Depth */
+  --shadow-none: none;
+  --shadow-float: 0 20px 50px rgba(1, 60, 130, 0.18);
+  --shadow-halo: 0 0 0 5px rgba(255, 255, 255, 0.14);
+  --shadow-inset-top: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 450ms;
+}
