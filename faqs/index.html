@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frequently Asked Questions — Montrack</title>
+  <meta name="description" content="Find answers to common questions about Montrack's free Android budget planner, manual expense tracking, custom categories, and privacy." />
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/hero.css" />
+  <link rel="stylesheet" href="../styles/footer.css" />
+  <link rel="stylesheet" href="../styles/legal.css" />
+  <link rel="stylesheet" href="../styles/support.css" />
+</head>
+<body>
+  <a class="skip-link" href="#support-main">Skip to main content</a>
+
+  <section class="legal-hero" aria-labelledby="support-page-heading">
+    <div class="legal-hero-dots" aria-hidden="true"></div>
+
+    <header class="hero-header">
+      <nav class="hero-nav" aria-label="Primary navigation">
+        <a href="/" class="hero-logo-link" aria-label="Montrack home">
+          <img
+            src="../Assets/logo.png"
+            alt="Montrack"
+            width="248"
+            height="56"
+            class="hero-logo"
+          />
+        </a>
+
+        <ul class="nav-pill" role="menubar">
+          <li role="none">
+            <a href="/#features" class="nav-link" role="menuitem">Features</a>
+          </li>
+          <li role="none">
+            <a href="/#how-it-works" class="nav-link" role="menuitem">How it works</a>
+          </li>
+          <li role="none">
+            <a href="/#budget-confidence" class="nav-link" role="menuitem">Solutions</a>
+          </li>
+          <li role="none">
+            <a href="/about-us" class="nav-link" role="menuitem">About</a>
+          </li>
+          <li role="none">
+            <a href="/contact-us" class="nav-link" role="menuitem">Contact</a>
+          </li>
+        </ul>
+
+        <div class="hero-nav-actions">
+          <a href="/waitlist" class="btn-accent">Join waitlist</a>
+          <button
+            type="button"
+            class="nav-menu-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-drawer" class="mobile-nav-drawer" hidden>
+        <ul class="mobile-nav-list">
+          <li><a href="/#features" class="mobile-nav-link">Features</a></li>
+          <li><a href="/#how-it-works" class="mobile-nav-link">How it works</a></li>
+          <li><a href="/#budget-confidence" class="mobile-nav-link">Solutions</a></li>
+          <li><a href="/about-us" class="mobile-nav-link">About</a></li>
+          <li><a href="/contact-us" class="mobile-nav-link">Contact</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="legal-hero-inner">
+      <nav class="legal-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>FAQs</span>
+      </nav>
+      <h1 id="support-page-heading" class="legal-title">Frequently Asked Questions</h1>
+      <p class="legal-intro">Find quick answers about how Montrack works, manual expense tracking, budgets, privacy, and troubleshooting.</p>
+      <form class="support-search-form" role="search" onsubmit="return false;">
+        <label for="faq-search" class="sr-only">Search frequently asked questions</label>
+        <div class="support-search-pill">
+          <svg class="support-search-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6" />
+            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <input id="faq-search" type="search" class="support-search-input" placeholder="Search for answers..." autocomplete="off" />
+          <button id="faq-search-clear" type="button" class="support-search-clear" aria-label="Clear search" hidden>&times;</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <main id="support-main" class="support-main" data-faq-page="true">
+    <div class="support-container">
+      
+      <div class="support-pills" role="tablist" aria-label="Filter FAQs by category">
+
+        <button type="button" class="support-pill is-active" data-category="all">All Topics</button>
+        <button type="button" class="support-pill" data-category="getting-started">Getting Started</button>
+        <button type="button" class="support-pill" data-category="budgets-tracking">Budgets &amp; Expense Tracking</button>
+        <button type="button" class="support-pill" data-category="features-analytics">Features &amp; Analytics</button>
+        <button type="button" class="support-pill" data-category="privacy-security">Privacy &amp; Security</button>
+        <button type="button" class="support-pill" data-category="troubleshooting-support">Troubleshooting &amp; Support</button>
+      </div>
+
+      <p id="faq-search-status" class="support-search-status" role="status" aria-live="polite"></p>
+
+      <div id="faq-empty" class="support-empty" hidden>
+        <h2 class="support-empty-title">No matching questions found</h2>
+        <p class="support-empty-desc">Try searching with a different keyword like &ldquo;budget&rdquo;, &ldquo;bank&rdquo;, or &ldquo;category&rdquo;, or browse our Help Centre.</p>
+        <button id="faq-empty-reset" type="button" class="btn-primary-solid">Clear search</button>
+      </div>
+
+      <div class="faq-groups">
+        <section id="getting-started" class="faq-group" data-category="getting-started">
+          <h2 class="faq-group-title">Getting Started</h2>
+          <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>What is Montrack?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Montrack is a free Android budgeting and expense tracking app designed to help you plan monthly limits, log daily expenses in seconds, and see where your money goes—all without linking a bank account.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How does Montrack work without linking my bank?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Instead of connecting to bank APIs or reading your SMS inbox, Montrack uses fast manual entry. You set your budgets, log expenses, income, or transfers in seconds, and Montrack immediately updates your available balance and charts.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Is Montrack free to use?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Yes. Montrack is completely free to download and use on Android, with no hidden subscription fees or paid tiers required for core budgeting and expense tracking.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Do I need to create an account on this website?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">No. This website is a marketing and support portal with no account login wall. Simply download Montrack on Android when available and start organizing your finances.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Which devices does Montrack support?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Montrack is built for Android smartphones. This website is also fully responsive across Android Chrome, iOS Safari, tablets, and desktop browsers.</p>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+        <section id="budgets-tracking" class="faq-group" data-category="budgets-tracking">
+          <h2 class="faq-group-title">Budgets &amp; Expense Tracking</h2>
+          <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How do I add a new expense, income, or transfer?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Tap the '+ Add Transaction' button on the Home screen, choose Expense, Income, or Transfer at the top, enter the amount, pick a category, and save. Your Current Balance and budget progress update immediately.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Can I create separate budgets for trips or specific goals?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Yes. Alongside everyday budgets like Household Expenses, you can create dedicated budgets—such as a Manali Trip budget—with their own target limit, progress bar, and transaction history.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Can I customize spending categories?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Yes. Montrack includes categories like Groceries, Shopping, Household Expenses, Travel, Entertainment, Dining Out, Utilities, Healthcare, Education, Transportation, Savings, Personal Care, Insurance, and Gifts &amp; Donations, and you can tap '+ Add New Category' to add your own.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How do I check how much budget I have left?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Each budget card displays your Available / Total amount (for example, ₹24,500 / ₹25,000), a visual progress bar, and your total Spend so you always know what is left before making a purchase.</p>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+        <section id="features-analytics" class="faq-group" data-category="features-analytics">
+          <h2 class="faq-group-title">Features &amp; Analytics</h2>
+          <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>What charts and insights does Montrack show?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Montrack provides a 'By Weeks' bar chart showing daily spending from Monday to Sunday with week-by-week navigation, as well as a 'By Category' stacked bar and color-coded category pills with rupee totals.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Can I filter transactions by month or account?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Yes. Use the 'This Month' and 'All Accounts' dropdown pills at the top of the Home screen, or tap 'Filter' inside any budget's All Transactions list.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Is Montrack financial or investment advice?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">No. Montrack is a personal budgeting and record-keeping tool. It helps you track and plan your spending, not provide financial, tax, or investment advice.</p>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+        <section id="privacy-security" class="faq-group" data-category="privacy-security">
+          <h2 class="faq-group-title">Privacy &amp; Security</h2>
+          <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Does Montrack ever ask for bank passwords, PINs, or OTPs?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Never. Montrack requires no bank login, no card numbers, and no OTPs. You should never share banking credentials with anyone claiming to represent Montrack.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Does this website use tracking or advertising cookies?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">No. Version 1 of the Montrack marketing website sets zero analytics, advertising, or third-party tracking cookies. See our <a href="/cookie-policy">Cookie Policy</a> and <a href="/privacy-policy">Privacy Policy</a> for full details.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How can I request deletion of my email if I subscribe to updates?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">You can unsubscribe at any time or email our Grievance Officer at <a href="mailto:privacy@montrack.app">privacy@montrack.app</a> to request erasure under India&rsquo;s DPDP Act, 2023.</p>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+        <section id="troubleshooting-support" class="faq-group" data-category="troubleshooting-support">
+          <h2 class="faq-group-title">Troubleshooting &amp; Support</h2>
+          <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Why does the Play Store link say coming soon or unavailable?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Montrack is launching on Google Play. If the listing is in early access or not yet live in your region, check back on the <a href="/#download">Download section</a> or join updates via the newsletter.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>The page layout looks off inside Instagram&rsquo;s in-app browser. What should I do?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Tap the menu icon in Instagram&rsquo;s browser and select 'Open in Chrome' (or your default browser), then refresh the page.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How do I contact support or report a bug?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Visit our <a href="/help-centre">Help Centre</a> for step-by-step troubleshooting guides, or email <a href="mailto:support@montrack.app">support@montrack.app</a> with your device model and steps to reproduce.</p>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="support-cta-card">
+        <div>
+          <h2 class="support-cta-title">Still have questions?</h2>
+          <p class="support-cta-desc">
+            Can&rsquo;t find the answer you&rsquo;re looking for? Explore step-by-step tutorials in our Help Centre or reach out to our support team.
+          </p>
+        </div>
+        <div class="support-cta-actions">
+          <a href="/help-centre" class="btn-primary-solid">Visit Help Centre</a>
+          <a href="mailto:support@montrack.app" class="btn-secondary-outline">Email Support</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="footer-container">
+      <div class="footer-social-row" aria-label="Social media">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-social-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>INSTAGRAM</span>
+        </a>
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="footer-social-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </svg>
+          <span>TWITTER</span>
+        </a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-social-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+          </svg>
+          <span>LINKEDIN</span>
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="footer-social-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z" />
+          </svg>
+          <span>FACEBOOK</span>
+        </a>
+      </div>
+
+      <div class="footer-main">
+        <div class="footer-brand-col">
+          <p class="footer-brand-desc">
+            Modern fintech platform helping users manage spending, savings, and budgets with confidence.
+          </p>
+
+          <div>
+            <p class="footer-newsletter-label">Never miss the best deals</p>
+            <form class="footer-newsletter-form" novalidate>
+              <label for="footer-email" class="sr-only">Email address</label>
+              <div class="footer-email-pill">
+                <svg class="footer-email-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="1.5" y="3" width="13" height="10" rx="2" stroke="currentColor" stroke-width="1.3" />
+                  <path d="M2 4L8 8.5L14 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <input
+                  id="footer-email"
+                  type="email"
+                  class="footer-email-input"
+                  placeholder="Your Email Address"
+                  autocomplete="email"
+                  required
+                />
+                <button type="submit" class="footer-subscribe-btn">
+                  <span>Subscribe</span>
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+              <p class="footer-newsletter-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+
+        <div class="footer-links-col">
+          <div class="footer-columns">
+            <div>
+              <h3 class="footer-col-heading">PRODUCTS</h3>
+              <ul class="footer-col-list">
+                <li><a href="/#features" class="footer-link">Features</a></li>
+                <li><a href="/#download" class="footer-link">Pricing</a></li>
+                <li><a href="/#testimonials" class="footer-link">Society</a></li>
+                <li><a href="/#how-it-works" class="footer-link">Integrations</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="footer-col-heading">COMPANY</h3>
+              <ul class="footer-col-list">
+                <li><a href="/about-us" class="footer-link">About Us</a></li>
+                <li><a href="/contact-us" class="footer-link">Careers</a></li>
+                <li><a href="/#newsletter" class="footer-link">Blog</a></li>
+                <li><a href="/contact-us" class="footer-link">Contact</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="footer-col-heading">RESOURCES</h3>
+              <ul class="footer-col-list">
+                <li><a href="/help-centre" class="footer-link">Help Center</a></li>
+                <li><a href="/faqs" class="footer-link">FAQs</a></li>
+                <li><a href="/privacy-policy" class="footer-link">Privacy Policy</a></li>
+                <li><a href="/terms-and-conditions" class="footer-link">Terms &amp; Conditions</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-legal-row">
+            <div class="footer-legal-links">
+              <a href="/cookie-policy" class="footer-legal-link">Cookie Policy</a>
+              <a href="/terms-and-conditions" class="footer-legal-link">Terms &amp; Conditions</a>
+              <a href="/privacy-policy" class="footer-legal-link">Privacy Policy</a>
+            </div>
+            <p class="footer-copyright">&copy; Montrack 2026.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-watermark-wrap" aria-label="Montrack">
+        <svg class="footer-watermark-svg" width="1115" height="253" viewBox="0 0 1115 253" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Montrack">
+          <defs>
+            <linearGradient id="footer-logo-base-grad" x1="0" y1="0" x2="0" y2="214.612" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#D8DAE1" />
+              <stop offset="1" stop-color="#FFFFFF" />
+            </linearGradient>
+            <linearGradient id="footer-logo-metallic-grad" x1="0" y1="0" x2="1115" y2="253" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#9CA3B2" />
+              <stop offset="22%" stop-color="#F8FAFC" />
+              <stop offset="40%" stop-color="#B7E6FF" />
+              <stop offset="56%" stop-color="#FFFFFF" />
+              <stop offset="72%" stop-color="#D0D2FF" />
+              <stop offset="86%" stop-color="#EDCFFF" />
+              <stop offset="100%" stop-color="#8C95A6" />
+            </linearGradient>
+            <clipPath id="footer-logo-square-clip">
+              <rect id="footer-logo-cursor-rect" x="509" y="-2373" width="96" height="5000" />
+            </clipPath>
+          </defs>
+          <path d="M144.465 25.8477C146.192 24.1204 148.795 23.6018 151.053 24.5381C153.314 25.4729 154.787 27.679 154.787 30.125V112.491L241.43 25.8496C243.157 24.1225 245.759 23.6048 248.017 24.541C250.278 25.4758 251.751 27.681 251.751 30.127V149.471C251.752 151.074 251.113 152.613 249.978 153.748L153.013 250.713C151.283 252.443 148.684 252.96 146.423 252.025C144.164 251.088 142.69 248.882 142.69 246.436V164.068L56.0488 250.712C54.3189 252.442 51.7193 252.958 49.458 252.023C47.1995 251.086 45.7255 248.88 45.7256 246.434L45.7266 130.896H3.7207C2.21525 130.896 0.857772 129.989 0.282227 128.599C-0.292842 127.208 0.0265259 125.607 1.08984 124.544L49.1387 76.4941C50.2023 75.4308 51.8038 75.113 53.1943 75.6885C54.5835 76.2655 55.491 77.6228 55.4912 79.127V114.819L144.465 25.8477ZM148.736 158.023V246.438L148.739 246.435V158.021L148.736 158.023ZM51.7725 246.434V246.436L142.69 155.517V155.515L51.7725 246.434ZM521.103 90.4277C531.288 90.4277 540.076 92.6128 547.464 96.9844C554.895 101.312 560.622 107.389 564.644 115.214C568.665 122.995 570.676 132.089 570.676 142.493C570.676 152.81 568.665 161.881 564.644 169.706C560.622 177.487 554.895 183.564 547.464 187.936C540.076 192.263 531.288 194.427 521.103 194.427C510.917 194.427 502.107 192.263 494.676 187.936C487.288 183.564 481.583 177.487 477.562 169.706C473.54 161.881 471.529 152.81 471.529 142.493C471.529 132.089 473.54 122.995 477.562 115.214C481.583 107.389 487.288 101.312 494.676 96.9844C502.107 92.6128 510.917 90.4277 521.103 90.4277ZM963.714 90.4277C972.5 90.4278 980.194 92.0237 986.795 95.2148C993.396 98.4061 998.621 102.887 1002.47 108.657C1006.31 114.428 1008.43 121.204 1008.83 128.985H982.467C981.724 123.958 979.757 119.914 976.565 116.854C973.418 113.75 969.287 112.197 964.173 112.197C959.845 112.197 956.063 113.378 952.828 115.738C949.637 118.055 947.146 121.444 945.354 125.902C943.561 130.361 942.664 135.761 942.664 142.1C942.664 148.526 943.539 153.991 945.287 158.493C947.079 162.996 949.593 166.427 952.828 168.788C956.063 171.149 959.845 172.329 964.173 172.329C967.364 172.329 970.227 171.673 972.763 170.361C975.342 169.05 977.463 167.148 979.124 164.656C980.829 162.121 981.942 159.083 982.467 155.542H1008.83C1008.39 163.236 1006.29 170.012 1002.53 175.87C998.817 181.684 993.68 186.23 987.123 189.509C980.566 192.787 972.806 194.427 963.845 194.427C953.528 194.427 944.653 192.242 937.222 187.87C929.834 183.455 924.15 177.334 920.172 169.509C916.238 161.684 914.271 152.679 914.271 142.493C914.271 132.177 916.259 123.127 920.237 115.346C924.259 107.521 929.965 101.421 937.353 97.0498C944.74 92.6346 953.528 90.4277 963.714 90.4277ZM861.297 90.4277C866.892 90.4278 872.248 91.0831 877.362 92.3945C882.521 93.706 887.089 95.7382 891.067 98.4922C895.089 101.246 898.258 104.788 900.575 109.116C902.892 113.4 904.051 118.537 904.051 124.525V192.46H877.559V178.493H876.771C875.154 181.641 872.99 184.417 870.279 186.821C867.569 189.182 864.312 191.039 860.509 192.395C856.706 193.706 852.312 194.361 847.329 194.361C840.903 194.361 835.176 193.247 830.148 191.018C825.121 188.744 821.144 185.4 818.215 180.985C815.33 176.526 813.887 170.974 813.887 164.329C813.887 158.734 814.913 154.034 816.968 150.23C819.022 146.427 821.82 143.367 825.361 141.05C828.902 138.733 832.925 136.984 837.428 135.804C841.974 134.623 846.739 133.793 851.723 133.312C857.58 132.701 862.302 132.132 865.887 131.607C869.471 131.039 872.072 130.209 873.689 129.116C875.307 128.023 876.116 126.406 876.116 124.264V123.87C876.116 119.717 874.804 116.504 872.182 114.23C869.602 111.957 865.93 110.82 861.165 110.82C856.138 110.82 852.138 111.936 849.165 114.165C846.193 116.351 844.225 119.105 843.264 122.427L817.427 120.329C818.738 114.209 821.318 108.919 825.165 104.46C829.012 99.9575 833.974 96.5039 840.05 94.0996C846.17 91.6515 853.253 90.4277 861.297 90.4277ZM723.561 91.7383H742.511V112.722H723.561V161.51C723.561 164.089 723.953 166.099 724.74 167.542C725.527 168.941 726.621 169.924 728.02 170.492C729.462 171.06 731.123 171.346 733.003 171.346C734.314 171.346 735.626 171.236 736.938 171.018C738.249 170.755 739.255 170.558 739.954 170.427L744.347 191.215C742.948 191.652 740.981 192.154 738.445 192.723C735.91 193.335 732.828 193.706 729.199 193.837C722.467 194.099 716.566 193.204 711.495 191.149C706.468 189.095 702.555 185.903 699.757 181.575C697.046 177.383 695.669 172.123 695.625 165.797V112.722H681.854V91.7383H695.625V67.6074H723.561V91.7383ZM386.538 148.395H388.111L425.095 58.165H460.112V192.46H432.571V105.051H431.455L396.701 191.805H377.947L343.193 104.723H342.079V192.46H314.537V58.165H349.554L386.538 148.395ZM639.553 90.4277C646.547 90.4278 652.646 91.9575 657.849 95.0176C663.05 98.0776 667.093 102.449 669.979 108.132C672.864 113.771 674.307 120.504 674.307 128.329V192.46H646.372V132.739C646.317 126.85 644.743 122.232 641.651 118.887C638.46 115.39 634.066 113.641 628.471 113.641C624.711 113.641 621.388 114.449 618.503 116.066C615.662 117.684 613.433 120.046 611.815 123.149C610.242 126.209 609.432 129.903 609.389 134.23V192.46H581.455V91.7383H608.077V109.51H609.257C611.486 103.652 615.225 99.0173 620.471 95.6074C625.717 92.154 632.077 90.4278 639.553 90.4277ZM805.649 90.2969C807.048 90.2969 808.557 90.3837 810.175 90.5586C811.792 90.7334 813.213 90.9743 814.437 91.2803V116.066C813.125 115.673 811.31 115.324 808.993 115.018C806.676 114.712 804.556 114.559 802.633 114.559C798.524 114.559 794.852 115.455 791.617 117.247C788.426 118.996 785.89 121.444 784.01 124.592C782.174 127.739 781.257 131.368 781.257 135.477V192.46H753.321V91.7383H780.403V109.312H781.453C783.289 103.061 786.371 98.3396 790.699 95.1484C795.027 91.9137 800.01 90.297 805.649 90.2969ZM1047.26 129.969H1048.77L1081.03 91.7383H1113.1L1075.74 135.368L1115 192.46H1082.28L1054.83 151.837L1047.26 160.48V192.46H1019.33V58.165H1047.26V129.969ZM876.312 145.771C875.438 146.34 874.236 146.865 872.706 147.346C871.22 147.783 869.537 148.198 867.657 148.592C865.778 148.941 863.897 149.269 862.018 149.575C860.138 149.837 858.433 150.077 856.903 150.296C853.625 150.777 850.761 151.543 848.312 152.592C845.865 153.641 843.964 155.061 842.608 156.854C841.253 158.602 840.574 160.788 840.574 163.411C840.574 167.214 841.952 170.122 844.706 172.133C847.504 174.1 851.044 175.083 855.328 175.083C859.437 175.083 863.067 174.275 866.215 172.657C869.362 170.996 871.832 168.766 873.624 165.969C875.416 163.171 876.312 160.002 876.312 156.461V145.771ZM521.233 111.738C516.556 111.738 512.622 113.072 509.431 115.738C506.283 118.405 503.901 122.034 502.283 126.624C500.709 131.214 499.923 136.439 499.923 142.297C499.923 148.155 500.71 153.379 502.283 157.969C503.901 162.559 506.283 166.187 509.431 168.854C512.622 171.476 516.556 172.788 521.233 172.788C525.867 172.788 529.736 171.476 532.84 168.854C535.944 166.187 538.283 162.559 539.856 157.969C541.474 153.379 542.282 148.155 542.282 142.297C542.282 136.439 541.474 131.214 539.856 126.624C538.283 122.034 535.944 118.405 532.84 115.738C529.736 113.072 525.867 111.738 521.233 111.738ZM148.736 127.094V149.472L148.738 149.47V127.09L148.736 127.094ZM154.787 121.043V121.046L245.704 30.1279L245.705 30.125L154.787 121.043ZM148.734 30.1279L148.733 118.544L148.738 118.538L148.74 30.123L148.734 30.1279ZM192.616 0C204.516 0.000209982 214.163 9.64649 214.163 21.5459C214.163 33.4455 204.516 43.0926 192.616 43.0928C180.717 43.0924 171.069 33.4454 171.069 21.5459C171.07 9.64658 180.717 0.000360153 192.616 0Z" fill="url(#footer-logo-base-grad)" />
+          <path class="footer-logo-cursor-layer" d="M144.465 25.8477C146.192 24.1204 148.795 23.6018 151.053 24.5381C153.314 25.4729 154.787 27.679 154.787 30.125V112.491L241.43 25.8496C243.157 24.1225 245.759 23.6048 248.017 24.541C250.278 25.4758 251.751 27.681 251.751 30.127V149.471C251.752 151.074 251.113 152.613 249.978 153.748L153.013 250.713C151.283 252.443 148.684 252.96 146.423 252.025C144.164 251.088 142.69 248.882 142.69 246.436V164.068L56.0488 250.712C54.3189 252.442 51.7193 252.958 49.458 252.023C47.1995 251.086 45.7255 248.88 45.7256 246.434L45.7266 130.896H3.7207C2.21525 130.896 0.857772 129.989 0.282227 128.599C-0.292842 127.208 0.0265259 125.607 1.08984 124.544L49.1387 76.4941C50.2023 75.4308 51.8038 75.113 53.1943 75.6885C54.5835 76.2655 55.491 77.6228 55.4912 79.127V114.819L144.465 25.8477ZM148.736 158.023V246.438L148.739 246.435V158.021L148.736 158.023ZM51.7725 246.434V246.436L142.69 155.517V155.515L51.7725 246.434ZM521.103 90.4277C531.288 90.4277 540.076 92.6128 547.464 96.9844C554.895 101.312 560.622 107.389 564.644 115.214C568.665 122.995 570.676 132.089 570.676 142.493C570.676 152.81 568.665 161.881 564.644 169.706C560.622 177.487 554.895 183.564 547.464 187.936C540.076 192.263 531.288 194.427 521.103 194.427C510.917 194.427 502.107 192.263 494.676 187.936C487.288 183.564 481.583 177.487 477.562 169.706C473.54 161.881 471.529 152.81 471.529 142.493C471.529 132.089 473.54 122.995 477.562 115.214C481.583 107.389 487.288 101.312 494.676 96.9844C502.107 92.6128 510.917 90.4277 521.103 90.4277ZM963.714 90.4277C972.5 90.4278 980.194 92.0237 986.795 95.2148C993.396 98.4061 998.621 102.887 1002.47 108.657C1006.31 114.428 1008.43 121.204 1008.83 128.985H982.467C981.724 123.958 979.757 119.914 976.565 116.854C973.418 113.75 969.287 112.197 964.173 112.197C959.845 112.197 956.063 113.378 952.828 115.738C949.637 118.055 947.146 121.444 945.354 125.902C943.561 130.361 942.664 135.761 942.664 142.1C942.664 148.526 943.539 153.991 945.287 158.493C947.079 162.996 949.593 166.427 952.828 168.788C956.063 171.149 959.845 172.329 964.173 172.329C967.364 172.329 970.227 171.673 972.763 170.361C975.342 169.05 977.463 167.148 979.124 164.656C980.829 162.121 981.942 159.083 982.467 155.542H1008.83C1008.39 163.236 1006.29 170.012 1002.53 175.87C998.817 181.684 993.68 186.23 987.123 189.509C980.566 192.787 972.806 194.427 963.845 194.427C953.528 194.427 944.653 192.242 937.222 187.87C929.834 183.455 924.15 177.334 920.172 169.509C916.238 161.684 914.271 152.679 914.271 142.493C914.271 132.177 916.259 123.127 920.237 115.346C924.259 107.521 929.965 101.421 937.353 97.0498C944.74 92.6346 953.528 90.4277 963.714 90.4277ZM861.297 90.4277C866.892 90.4278 872.248 91.0831 877.362 92.3945C882.521 93.706 887.089 95.7382 891.067 98.4922C895.089 101.246 898.258 104.788 900.575 109.116C902.892 113.4 904.051 118.537 904.051 124.525V192.46H877.559V178.493H876.771C875.154 181.641 872.99 184.417 870.279 186.821C867.569 189.182 864.312 191.039 860.509 192.395C856.706 193.706 852.312 194.361 847.329 194.361C840.903 194.361 835.176 193.247 830.148 191.018C825.121 188.744 821.144 185.4 818.215 180.985C815.33 176.526 813.887 170.974 813.887 164.329C813.887 158.734 814.913 154.034 816.968 150.23C819.022 146.427 821.82 143.367 825.361 141.05C828.902 138.733 832.925 136.984 837.428 135.804C841.974 134.623 846.739 133.793 851.723 133.312C857.58 132.701 862.302 132.132 865.887 131.607C869.471 131.039 872.072 130.209 873.689 129.116C875.307 128.023 876.116 126.406 876.116 124.264V123.87C876.116 119.717 874.804 116.504 872.182 114.23C869.602 111.957 865.93 110.82 861.165 110.82C856.138 110.82 852.138 111.936 849.165 114.165C846.193 116.351 844.225 119.105 843.264 122.427L817.427 120.329C818.738 114.209 821.318 108.919 825.165 104.46C829.012 99.9575 833.974 96.5039 840.05 94.0996C846.17 91.6515 853.253 90.4277 861.297 90.4277ZM723.561 91.7383H742.511V112.722H723.561V161.51C723.561 164.089 723.953 166.099 724.74 167.542C725.527 168.941 726.621 169.924 728.02 170.492C729.462 171.06 731.123 171.346 733.003 171.346C734.314 171.346 735.626 171.236 736.938 171.018C738.249 170.755 739.255 170.558 739.954 170.427L744.347 191.215C742.948 191.652 740.981 192.154 738.445 192.723C735.91 193.335 732.828 193.706 729.199 193.837C722.467 194.099 716.566 193.204 711.495 191.149C706.468 189.095 702.555 185.903 699.757 181.575C697.046 177.383 695.669 172.123 695.625 165.797V112.722H681.854V91.7383H695.625V67.6074H723.561V91.7383ZM386.538 148.395H388.111L425.095 58.165H460.112V192.46H432.571V105.051H431.455L396.701 191.805H377.947L343.193 104.723H342.079V192.46H314.537V58.165H349.554L386.538 148.395ZM639.553 90.4277C646.547 90.4278 652.646 91.9575 657.849 95.0176C663.05 98.0776 667.093 102.449 669.979 108.132C672.864 113.771 674.307 120.504 674.307 128.329V192.46H646.372V132.739C646.317 126.85 644.743 122.232 641.651 118.887C638.46 115.39 634.066 113.641 628.471 113.641C624.711 113.641 621.388 114.449 618.503 116.066C615.662 117.684 613.433 120.046 611.815 123.149C610.242 126.209 609.432 129.903 609.389 134.23V192.46H581.455V91.7383H608.077V109.51H609.257C611.486 103.652 615.225 99.0173 620.471 95.6074C625.717 92.154 632.077 90.4278 639.553 90.4277ZM805.649 90.2969C807.048 90.2969 808.557 90.3837 810.175 90.5586C811.792 90.7334 813.213 90.9743 814.437 91.2803V116.066C813.125 115.673 811.31 115.324 808.993 115.018C806.676 114.712 804.556 114.559 802.633 114.559C798.524 114.559 794.852 115.455 791.617 117.247C788.426 118.996 785.89 121.444 784.01 124.592C782.174 127.739 781.257 131.368 781.257 135.477V192.46H753.321V91.7383H780.403V109.312H781.453C783.289 103.061 786.371 98.3396 790.699 95.1484C795.027 91.9137 800.01 90.297 805.649 90.2969ZM1047.26 129.969H1048.77L1081.03 91.7383H1113.1L1075.74 135.368L1115 192.46H1082.28L1054.83 151.837L1047.26 160.48V192.46H1019.33V58.165H1047.26V129.969ZM876.312 145.771C875.438 146.34 874.236 146.865 872.706 147.346C871.22 147.783 869.537 148.198 867.657 148.592C865.778 148.941 863.897 149.269 862.018 149.575C860.138 149.837 858.433 150.077 856.903 150.296C853.625 150.777 850.761 151.543 848.312 152.592C845.865 153.641 843.964 155.061 842.608 156.854C841.253 158.602 840.574 160.788 840.574 163.411C840.574 167.214 841.952 170.122 844.706 172.133C847.504 174.1 851.044 175.083 855.328 175.083C859.437 175.083 863.067 174.275 866.215 172.657C869.362 170.996 871.832 168.766 873.624 165.969C875.416 163.171 876.312 160.002 876.312 156.461V145.771ZM521.233 111.738C516.556 111.738 512.622 113.072 509.431 115.738C506.283 118.405 503.901 122.034 502.283 126.624C500.709 131.214 499.923 136.439 499.923 142.297C499.923 148.155 500.71 153.379 502.283 157.969C503.901 162.559 506.283 166.187 509.431 168.854C512.622 171.476 516.556 172.788 521.233 172.788C525.867 172.788 529.736 171.476 532.84 168.854C535.944 166.187 538.283 162.559 539.856 157.969C541.474 153.379 542.282 148.155 542.282 142.297C542.282 136.439 541.474 131.214 539.856 126.624C538.283 122.034 535.944 118.405 532.84 115.738C529.736 113.072 525.867 111.738 521.233 111.738ZM148.736 127.094V149.472L148.738 149.47V127.09L148.736 127.094ZM154.787 121.043V121.046L245.704 30.1279L245.705 30.125L154.787 121.043ZM148.734 30.1279L148.733 118.544L148.738 118.538L148.74 30.123L148.734 30.1279ZM192.616 0C204.516 0.000209982 214.163 9.64649 214.163 21.5459C214.163 33.4455 204.516 43.0926 192.616 43.0928C180.717 43.0924 171.069 33.4454 171.069 21.5459C171.07 9.64658 180.717 0.000360153 192.616 0Z" fill="url(#footer-logo-metallic-grad)" clip-path="url(#footer-logo-square-clip)" />
+        </svg>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../scripts/hero.js" defer></script>
+  <script src="../scripts/support.js" defer></script>
+</body>
+</html>

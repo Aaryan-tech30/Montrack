@@ -404,23 +404,26 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Interactive cursor-following sharp metallic square inside Footer Logo SVG
+  // Interactive cursor-following sharp metallic shine rectangle (96px x 5000px) inside Footer Logo SVG
   const footerLogoWrap = document.querySelector(".footer-watermark-wrap");
-  const metallicSquare = document.getElementById("footer-logo-metallic-square");
-  if (footerLogoWrap && metallicSquare && !prefersReducedMotion) {
+  const cursorRect = document.getElementById("footer-logo-cursor-rect");
+  if (footerLogoWrap && cursorRect && !prefersReducedMotion) {
     let targetX = 557;
     let targetY = 126;
     let curX = 557;
     let curY = 126;
-    let size = 144;
+    let rectWidth = 96;
+    const rectHeight = 5000;
     let hovering = false;
     let logoRaf = null;
 
     const tickLogo = () => {
       curX += (targetX - curX) * 0.22;
       curY += (targetY - curY) * 0.22;
-      metallicSquare.setAttribute("x", (curX - size / 2).toFixed(1));
-      metallicSquare.setAttribute("y", (curY - size / 2).toFixed(1));
+      cursorRect.setAttribute("x", (curX - rectWidth / 2).toFixed(1));
+      cursorRect.setAttribute("y", (curY - rectHeight / 2).toFixed(1));
+      cursorRect.setAttribute("width", rectWidth.toFixed(1));
+      cursorRect.setAttribute("height", String(rectHeight));
 
       if (hovering || Math.abs(targetX - curX) > 0.5 || Math.abs(targetY - curY) > 0.5) {
         logoRaf = requestAnimationFrame(tickLogo);
@@ -433,9 +436,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const rect = footerLogoWrap.getBoundingClientRect();
       targetX = ((event.clientX - rect.left) / rect.width) * 1115;
       targetY = ((event.clientY - rect.top) / rect.height) * 253;
-      size = 144 * (1115 / rect.width);
-      metallicSquare.setAttribute("width", size.toFixed(1));
-      metallicSquare.setAttribute("height", size.toFixed(1));
+      rectWidth = 96 * (1115 / rect.width);
       if (!hovering) {
         hovering = true;
         footerLogoWrap.classList.add("is-hovering");
