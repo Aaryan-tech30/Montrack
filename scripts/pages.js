@@ -71,8 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const contactForm = document.getElementById("contact-form");
   if (contactForm) {
-    // Configure CONTACT_ENDPOINT when a backend API / form handler is connected.
-    const CONTACT_ENDPOINT = null;
+    const CONTACT_ENDPOINT = "/api/contact";
 
     const nameInput = document.getElementById("contact-name");
     const emailInput = document.getElementById("contact-email");
@@ -205,7 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const waitlistForm = document.querySelector(".waitlist-form");
   if (waitlistForm) {
-    const WAITLIST_ENDPOINT = null;
+    const WAITLIST_ENDPOINT = "/api/waitlist";
     const pill = waitlistForm.querySelector(".newsletter-pill");
     const input = waitlistForm.querySelector(".newsletter-input");
     const btn = waitlistForm.querySelector(".newsletter-submit");
@@ -239,7 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const res = await fetch(WAITLIST_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email })
+          body: JSON.stringify({ email, source: "waitlist_page" })
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         statusEl.textContent = "You're on the waitlist! We'll notify you at launch.";

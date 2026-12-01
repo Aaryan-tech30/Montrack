@@ -4,24 +4,64 @@ document.addEventListener("DOMContentLoaded", () => {
   const drawer = document.getElementById("mobile-nav-drawer");
 
   if (toggleBtn && drawer) {
+    const header = document.querySelector(".hero-header");
+    let closeTimer = null;
+
+    const backdrop = document.createElement("div");
+    backdrop.className = "mobile-nav-backdrop";
+    backdrop.hidden = true;
+    backdrop.setAttribute("aria-hidden", "true");
+    document.body.appendChild(backdrop);
+    // Portal drawer to body so it always floats over all sections
+    document.body.appendChild(drawer);
+
+    const openDrawer = () => {
+      clearTimeout(closeTimer);
+      toggleBtn.setAttribute("aria-expanded", "true");
+      header?.classList.add("is-menu-open");
+      drawer.hidden = false;
+      backdrop.hidden = false;
+      void drawer.offsetWidth;
+      drawer.classList.add("is-open");
+      backdrop.classList.add("is-open");
+    };
+
+    const closeDrawer = () => {
+      clearTimeout(closeTimer);
+      toggleBtn.setAttribute("aria-expanded", "false");
+      header?.classList.remove("is-menu-open");
+      drawer.classList.remove("is-open");
+      backdrop.classList.remove("is-open");
+      closeTimer = setTimeout(() => {
+        if (toggleBtn.getAttribute("aria-expanded") === "false") {
+          drawer.hidden = true;
+          backdrop.hidden = true;
+        }
+      }, 220);
+    };
+
     toggleBtn.addEventListener("click", () => {
       const isExpanded = toggleBtn.getAttribute("aria-expanded") === "true";
-      toggleBtn.setAttribute("aria-expanded", String(!isExpanded));
-      drawer.hidden = isExpanded;
+      if (isExpanded) closeDrawer();
+      else openDrawer();
     });
 
+    backdrop.addEventListener("click", closeDrawer);
+
     drawer.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        toggleBtn.setAttribute("aria-expanded", "false");
-        drawer.hidden = true;
-      });
+      link.addEventListener("click", closeDrawer);
     });
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !drawer.hidden) {
-        toggleBtn.setAttribute("aria-expanded", "false");
-        drawer.hidden = true;
+        closeDrawer();
         toggleBtn.focus();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 767 && !drawer.hidden) {
+        closeDrawer();
       }
     });
   }
@@ -297,7 +337,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Newsletter subscription form validation & submission
   // Configure NEWSLETTER_ENDPOINT when a backend or email service is connected.
-  const NEWSLETTER_ENDPOINT = null;
+  const NEWSLETTER_ENDPOINT = "/api/waitlist";
   const newsletterForm = document.querySelector(".newsletter-form");
   if (newsletterForm) {
     const pill = newsletterForm.querySelector(".newsletter-pill");
@@ -361,7 +401,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const res = await fetch(NEWSLETTER_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email }),
+          body: JSON.stringify({ email, source: "homepage_newsletter" }),
         });
 
         if (!res.ok) {
@@ -387,10 +427,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const fStatus = footerForm.querySelector(".footer-newsletter-status");
     const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-    footerForm.addEventListener("submit", (event) => {
+    footerForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       const email = fInput.value.trim();
-      fStatus.classList.remove("is-error");
+      fStatus.classList.remove("is-error", "is-success");
       if (!email || !emailRe.test(email)) {
         fStatus.textContent = "Please enter a valid email address.";
         fStatus.classList.add("is-error");
@@ -399,6 +439,21 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       if (!NEWSLETTER_ENDPOINT) {
         fStatus.textContent = "Newsletter service is not connected yet.";
+        fStatus.classList.add("is-error");
+        return;
+      }
+      try {
+        const res = await fetch(NEWSLETTER_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, source: "footer_newsletter" }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        fStatus.textContent = "Subscribed! Keep an eye on your inbox.";
+        fStatus.classList.add("is-success");
+        footerForm.reset();
+      } catch (_) {
+        fStatus.textContent = "Could not subscribe right now. Please try again.";
         fStatus.classList.add("is-error");
       }
     });
