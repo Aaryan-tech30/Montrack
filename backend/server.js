@@ -14,6 +14,7 @@ if (fs.existsSync(rootEnv)) {
 
 const express = require("express");
 const { checkDatabase } = require("./db");
+const { corsMiddleware } = require("./middleware/security");
 const publicRoutes = require("./routes/public");
 const adminRoutes = require("./routes/admin");
 
@@ -34,6 +35,7 @@ app.disable("x-powered-by");
 app.use(express.json({ limit: "100kb" }));
 app.use(express.text({ type: "text/plain", limit: "16kb" }));
 
+app.use("/api", corsMiddleware);
 app.use("/api", publicRoutes);
 app.use("/api/admin", adminRoutes);
 

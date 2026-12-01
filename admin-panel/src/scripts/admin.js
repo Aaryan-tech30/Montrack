@@ -83,20 +83,31 @@ document.addEventListener("DOMContentLoaded", () => {
     return data;
   };
 
-  function updateDbPills(db) {
+  function updateDbPills(db, state = null) {
     const connected = Boolean(db?.connected);
-    const label = connected ? "PostgreSQL Connected" : "PostgreSQL Disconnected";
+    let label = connected ? "PostgreSQL connected" : "PostgreSQL disconnected";
+    let pillClass = connected ? "db-pill--ok" : "db-pill--error";
+    if (state === "checking") {
+      label = "Checking PostgreSQL...";
+      pillClass = "db-pill--checking";
+    } else if (state === "unavailable") {
+      label = "Unable to verify database status";
+      pillClass = "db-pill--error";
+    }
+
     [loginDbIndicator, sidebarDbStatus].forEach((el) => {
       if (!el) return;
       el.textContent = label;
       el.classList.remove("db-pill--checking", "db-pill--ok", "db-pill--error");
-      el.classList.add(connected ? "db-pill--ok" : "db-pill--error");
+      el.classList.add(pillClass);
     });
 
     if (dbWarningBanner) {
-      dbWarningBanner.hidden = connected;
-      if (!connected && db?.error && dbWarningDetail) {
-        dbWarningDetail.textContent = `(${db.error}) Set DATABASE_URL in .env and start PostgreSQL.`;
+      dbWarningBanner.hidden = connected || state === "checking";
+      if (!connected && dbWarningDetail) {
+        dbWarningDetail.textContent = db?.error
+          ? `(${db.error}) Set DATABASE_URL in Vercel or .env.`
+          : "Database status could not be verified. Check /api/health/db and DATABASE_URL.";
       }
     }
   }
@@ -472,15 +483,28 @@ document.addEventListener("DOMContentLoaded", () => {
     if (activeTab === "analytics") return loadAnalytics();
   }
 
-  async function bootstrap() {
+  async function checkDbHealth() {
+    updateDbPills(null, "checking");
     try {
-      const health = await fetch("/api/health").then((r) => r.json());
-      updateDbPills(health.db);
-    } catch (_) {}
+      const res = await fetch("/api/health/db", { credentials: "same-origin" });
+      const data = await res.json().catch(() => null);
+      if (data && typeof data.connected === "boolean") {
+        updateDbPills(data);
+        return data;
+      }
+      updateDbPills(null, "unavailable");
+    } catch (_) {
+      updateDbPills(null, "unavailable");
+    }
+    return null;
+  }
+
+  async function bootstrap() {
+    await checkDbHealth();
 
     try {
       const me = await api("/api/admin/me");
-      updateDbPills(me.db);
+      if (me?.db) updateDbPills(me.db);
       showApp();
       loadActiveTab();
     } catch (_) {

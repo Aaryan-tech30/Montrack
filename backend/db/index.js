@@ -99,9 +99,10 @@ async function checkDatabase() {
       lastCheckedAt: new Date().toISOString(),
     };
   } catch (err) {
+    console.error("PostgreSQL connection failed:", err.message || String(err));
     dbStatus = {
       connected: false,
-      error: err.message || String(err),
+      error: isProduction ? "Database connection failed" : (err.message || String(err)),
       lastCheckedAt: new Date().toISOString(),
     };
   }

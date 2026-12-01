@@ -14,6 +14,7 @@ if (fs.existsSync(localEnv)) {
 
 const express = require("express");
 const { checkDatabase } = require("./db");
+const { corsMiddleware } = require("./middleware/security");
 const adminRoutes = require("./routes/admin");
 
 const app = express();
@@ -23,11 +24,29 @@ const STATIC_DIR = path.resolve(__dirname, "src");
 app.set("trust proxy", 1);
 app.disable("x-powered-by");
 app.use(express.json({ limit: "100kb" }));
+app.use("/api", corsMiddleware);
+
+app.get("/api/health/db", async (_req, res) => {
+  const status = await checkDatabase();
+  if (status.connected) {
+    return res.status(200).json({
+      connected: true,
+      database: "PostgreSQL",
+    });
+  }
+  return res.status(503).json({
+    connected: false,
+    database: "PostgreSQL",
+    error: "Database connection failed",
+  });
+});
 
 app.get("/api/health", async (_req, res) => {
   const status = await checkDatabase();
   res.status(status.connected ? 200 : 503).json({
     ok: status.connected,
+    connected: status.connected,
+    database: "PostgreSQL",
     db: status,
   });
 });

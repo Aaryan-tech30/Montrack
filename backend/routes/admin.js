@@ -1,5 +1,6 @@
 const express = require("express");
 const { pool, checkDatabase, getDbStatus } = require("../db");
+const { createRateLimiter } = require("../middleware/security");
 const {
   COOKIE_NAME,
   TOKEN_TTL_MS,
@@ -9,6 +10,7 @@ const {
 } = require("../middleware/auth");
 
 const router = express.Router();
+const loginRateLimit = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 20 });
 
 const KNOWN_PAGES = [
   { path: "/", title: "Home" },
@@ -67,7 +69,7 @@ function parseRangeDays(range) {
   }
 }
 
-router.post("/login", (req, res) => {
+router.post("/login", loginRateLimit, (req, res) => {
   const password = String(req.body?.password || "");
   if (!verifyPassword(password)) {
     return res.status(401).json({ error: "Invalid admin password." });

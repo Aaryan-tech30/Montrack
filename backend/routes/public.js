@@ -1,7 +1,9 @@
 const express = require("express");
 const { pool, checkDatabase, getDbStatus } = require("../db");
+const { createRateLimiter } = require("../middleware/security");
 
 const router = express.Router();
+const formRateLimit = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 15 });
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const ALLOWED_SOURCES = new Set([
   "waitlist_page",
@@ -39,15 +41,32 @@ async function ensureDb(res) {
   return true;
 }
 
+router.get("/health/db", async (_req, res) => {
+  const status = await checkDatabase();
+  if (status.connected) {
+    return res.status(200).json({
+      connected: true,
+      database: "PostgreSQL",
+    });
+  }
+  return res.status(503).json({
+    connected: false,
+    database: "PostgreSQL",
+    error: "Database connection failed",
+  });
+});
+
 router.get("/health", async (_req, res) => {
   const status = await checkDatabase();
   res.status(status.connected ? 200 : 503).json({
     ok: status.connected,
+    connected: status.connected,
+    database: "PostgreSQL",
     db: status,
   });
 });
 
-router.post("/contact", async (req, res) => {
+router.post("/contact", formRateLimit, async (req, res) => {
   if (!(await ensureDb(res))) return;
 
   const name = String(req.body?.name || "").trim();
@@ -82,7 +101,7 @@ router.post("/contact", async (req, res) => {
   }
 });
 
-router.post("/waitlist", async (req, res) => {
+router.post("/waitlist", formRateLimit, async (req, res) => {
   if (!(await ensureDb(res))) return;
 
   const email = String(req.body?.email || "").trim().toLowerCase();

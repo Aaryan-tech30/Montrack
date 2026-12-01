@@ -12,17 +12,33 @@ if (fs.existsSync(rootEnv)) {
   dotenv.config();
 }
 
-const { checkDatabase, pool } = require("./index");
+const { pool, initSchema } = require("./index");
+
+const REQUIRED_TABLES = ["contact_messages", "waitlist_subscribers", "page_views"];
 
 (async () => {
-  const status = await checkDatabase();
-  if (status.connected) {
-    console.log("PostgreSQL schema initialized successfully.");
+  try {
+    await pool.query("SELECT 1");
+    await initSchema();
+
+    const check = await pool.query(
+      `SELECT
+         to_regclass('public.contact_messages') AS contact_messages,
+         to_regclass('public.waitlist_subscribers') AS waitlist_subscribers,
+         to_regclass('public.page_views') AS page_views`
+    );
+    const row = check.rows[0] || {};
+    const missing = REQUIRED_TABLES.filter((t) => !row[t]);
+    if (missing.length > 0) {
+      throw new Error(`Missing required tables after migration: ${missing.join(", ")}`);
+    }
+
+    console.log("PostgreSQL connected and schema verified:", REQUIRED_TABLES.join(", "));
     await pool.end();
     process.exit(0);
-  } else {
-    console.error("Failed to connect to PostgreSQL:", status.error);
-    await pool.end();
+  } catch (err) {
+    console.error("Database initialization failed:", err.message || err);
+    await pool.end().catch(() => {});
     process.exit(1);
   }
 })();
