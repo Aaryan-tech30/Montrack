@@ -1,0 +1,17 @@
+{
+  "name": "montrack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Montrack monorepo (landing page, admin panel, and Express/PostgreSQL API)",
+  "scripts": {
+    "build": "node scripts/build-public.js",
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "db:init": "node backend/db/init.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.13.3"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm install",
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.montrack.cfd"
+        }
+      ],
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/styles/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.montrack.cfd"
+        }
+      ],
+      "destination": "/admin/styles/$1"
+    },
+    {
+      "source": "/scripts/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.montrack.cfd"
+        }
+      ],
+      "destination": "/admin/scripts/$1"
+    }
+  ]
+}
