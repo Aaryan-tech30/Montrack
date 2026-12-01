@@ -1,0 +1,16 @@
+{
+  "name": "montrack-backend",
+  "version": "1.0.0",
+  "description": "Montrack Express API, PostgreSQL persistence, and static hosting server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:init": "node db/init.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.13.3"
+  }
+}
