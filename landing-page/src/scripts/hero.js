@@ -337,7 +337,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Newsletter & Download Banner Pill Forms
   const NEWSLETTER_ENDPOINT = "/api/waitlist";
-  const bindPillWaitlistForm = (form, { source, defaultLabel, busyLabel, successMessage }) => {
+  const dropAudio = typeof Audio !== "undefined" ? new Audio("./Assets/Audio/drop.mp3") : null;
+  if (dropAudio) {
+    dropAudio.preload = "auto";
+    dropAudio.volume = 0.65;
+  }
+
+  const playDropFeedback = () => {
+    if (dropAudio) {
+      try {
+        dropAudio.currentTime = 0;
+        dropAudio.play().catch(() => {});
+      } catch (_) {}
+    }
+    if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+      try {
+        navigator.vibrate(18);
+      } catch (_) {}
+    }
+    if (typeof window.montrackWaterDrop === "function") {
+      window.montrackWaterDrop(0.5, 0.38, 1.85);
+    }
+  };
+
+  const bindPillWaitlistForm = (
+    form,
+    { source, defaultLabel, busyLabel, loadingMessage, successMessage, onSubmitStart, onCelebrate }
+  ) => {
     if (!form) return;
     const pill = form.querySelector(".newsletter-pill");
     const input = form.querySelector(".newsletter-input");
@@ -348,7 +374,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const setStatus = (message, type) => {
       statusEl.textContent = message;
-      statusEl.classList.remove("is-error", "is-success");
+      statusEl.classList.remove("is-error", "is-success", "is-loading");
       pill.classList.remove("is-invalid");
       input.removeAttribute("aria-invalid");
       if (type === "error") {
@@ -357,6 +383,8 @@ document.addEventListener("DOMContentLoaded", () => {
         input.setAttribute("aria-invalid", "true");
       } else if (type === "success") {
         statusEl.classList.add("is-success");
+      } else if (type === "loading") {
+        statusEl.classList.add("is-loading");
       }
     };
 
@@ -369,6 +397,7 @@ document.addEventListener("DOMContentLoaded", () => {
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (isSubmitting) return;
+      if (typeof onSubmitStart === "function") onSubmitStart();
 
       const email = input.value.trim();
       if (!email) {
@@ -394,7 +423,7 @@ document.addEventListener("DOMContentLoaded", () => {
       isSubmitting = true;
       submitBtn.disabled = true;
       submitBtn.textContent = busyLabel;
-      setStatus("", null);
+      setStatus(loadingMessage || "", loadingMessage ? "loading" : null);
 
       try {
         const res = await fetch(NEWSLETTER_ENDPOINT, {
@@ -409,6 +438,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         setStatus(successMessage, "success");
         form.reset();
+        if (typeof onCelebrate === "function") onCelebrate();
       } catch (err) {
         setStatus("Something went wrong. Please try again.", "error");
       } finally {
@@ -423,14 +453,32 @@ document.addEventListener("DOMContentLoaded", () => {
     source: "homepage_newsletter",
     defaultLabel: "Subscribe",
     busyLabel: "Subscribing...",
+    loadingMessage: "Subscribing...",
     successMessage: "You're subscribed! Keep an eye on your inbox.",
   });
 
+  const downloadBanner = document.querySelector(".download-banner");
+  let celebrateTimer = null;
   bindPillWaitlistForm(document.querySelector(".download-waitlist-form"), {
     source: "waitlist_page",
     defaultLabel: "Submit",
     busyLabel: "Submitting...",
-    successMessage: "You're on the list! We'll notify you soon.",
+    loadingMessage: "Adding you to the early-access list...",
+    successMessage: "You're in! Welcome to Montrack — we'll notify you first!",
+    onSubmitStart: playDropFeedback,
+    onCelebrate: () => {
+      if (!downloadBanner) return;
+      clearTimeout(celebrateTimer);
+      downloadBanner.classList.remove("is-celebrating");
+      void downloadBanner.offsetWidth;
+      downloadBanner.classList.add("is-celebrating");
+      if (typeof window.montrackWaterDrop === "function") {
+        window.montrackWaterDrop(0.5, 0.38, 1.5);
+      }
+      celebrateTimer = setTimeout(() => {
+        downloadBanner.classList.remove("is-celebrating");
+      }, 2400);
+    },
   });
 
   // Footer newsletter form validation
