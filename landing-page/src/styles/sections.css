@@ -496,6 +496,35 @@ html {
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  width: 100%;
+}
+
+.download-waitlist-form {
+  width: 100%;
+  max-width: 440px;
+}
+
+.download-pill {
+  background-color: var(--color-background);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 24px rgba(1, 60, 130, 0.22);
+}
+
+.download-pill:focus-within {
+  border-color: var(--color-text-on-hero);
+  box-shadow: 0 0 0 4px var(--color-halo-ring), 0 12px 28px rgba(1, 60, 130, 0.28);
+}
+
+.download-status {
+  text-align: center;
+}
+
+.download-status.is-error {
+  color: #FFE4E6;
+}
+
+.download-status.is-success {
+  color: #ECFDF5;
 }
 
 .btn-playstore {

@@ -335,15 +335,14 @@ document.addEventListener("DOMContentLoaded", () => {
     setInterval(advanceStep, 2000);
   }
 
-  // Newsletter subscription form validation & submission
-  // Configure NEWSLETTER_ENDPOINT when a backend or email service is connected.
+  // Newsletter & Download Banner Pill Forms
   const NEWSLETTER_ENDPOINT = "/api/waitlist";
-  const newsletterForm = document.querySelector(".newsletter-form");
-  if (newsletterForm) {
-    const pill = newsletterForm.querySelector(".newsletter-pill");
-    const input = newsletterForm.querySelector(".newsletter-input");
-    const submitBtn = newsletterForm.querySelector(".newsletter-submit");
-    const statusEl = newsletterForm.querySelector(".newsletter-status");
+  const bindPillWaitlistForm = (form, { source, defaultLabel, busyLabel, successMessage }) => {
+    if (!form) return;
+    const pill = form.querySelector(".newsletter-pill");
+    const input = form.querySelector(".newsletter-input");
+    const submitBtn = form.querySelector(".newsletter-submit");
+    const statusEl = form.querySelector(".newsletter-status");
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     let isSubmitting = false;
 
@@ -367,7 +366,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    newsletterForm.addEventListener("submit", async (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (isSubmitting) return;
 
@@ -394,31 +393,45 @@ document.addEventListener("DOMContentLoaded", () => {
 
       isSubmitting = true;
       submitBtn.disabled = true;
-      submitBtn.textContent = "Subscribing...";
+      submitBtn.textContent = busyLabel;
       setStatus("", null);
 
       try {
         const res = await fetch(NEWSLETTER_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, source: "homepage_newsletter" }),
+          body: JSON.stringify({ email, source }),
         });
 
         if (!res.ok) {
           throw new Error(`HTTP ${res.status}`);
         }
 
-        setStatus("You're subscribed! Keep an eye on your inbox.", "success");
-        newsletterForm.reset();
+        setStatus(successMessage, "success");
+        form.reset();
       } catch (err) {
         setStatus("Something went wrong. Please try again.", "error");
       } finally {
         isSubmitting = false;
         submitBtn.disabled = false;
-        submitBtn.textContent = "Subscribe";
+        submitBtn.textContent = defaultLabel;
       }
     });
-  }
+  };
+
+  bindPillWaitlistForm(document.querySelector(".newsletter-form"), {
+    source: "homepage_newsletter",
+    defaultLabel: "Subscribe",
+    busyLabel: "Subscribing...",
+    successMessage: "You're subscribed! Keep an eye on your inbox.",
+  });
+
+  bindPillWaitlistForm(document.querySelector(".download-waitlist-form"), {
+    source: "waitlist_page",
+    defaultLabel: "Submit",
+    busyLabel: "Submitting...",
+    successMessage: "You're on the list! We'll notify you soon.",
+  });
 
   // Footer newsletter form validation
   const footerForm = document.querySelector(".footer-newsletter-form");
