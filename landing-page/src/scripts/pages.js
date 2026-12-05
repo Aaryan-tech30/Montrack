@@ -240,10 +240,43 @@ document.addEventListener("DOMContentLoaded", () => {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email, source: "waitlist_page" })
         });
+        const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        statusEl.textContent = "You're on the waitlist! We'll notify you at launch.";
+        statusEl.textContent = data.message || "You're on the waitlist! We'll notify you at launch.";
         statusEl.classList.add("is-success");
         waitlistForm.reset();
+
+        const queueVisual = document.getElementById("waitlist-queue-visual");
+        const queueCaption = document.getElementById("waitlist-queue-caption");
+        if (queueVisual && queueCaption) {
+          const pos = Math.max(1, Number(data.totalWaitlist) || 3);
+          const n1 = queueVisual.querySelector('[data-queue-num="1"]');
+          const n2 = queueVisual.querySelector('[data-queue-num="2"]');
+          const n3 = queueVisual.querySelector('[data-queue-num="3"]');
+          if (pos >= 3) {
+            if (n1) n1.textContent = `#${pos - 2}`;
+            if (n2) n2.textContent = `#${pos - 1}`;
+            if (n3) n3.textContent = `#${pos}`;
+          } else {
+            if (n1) n1.textContent = "#1";
+            if (n2) n2.textContent = "#2";
+            if (n3) n3.textContent = `#${pos}`;
+          }
+
+          if (data.alreadyJoined) {
+            queueCaption.textContent = `You're already #${pos} in line — your spot is reserved.`;
+          } else if (pos === 1) {
+            queueCaption.textContent = "You're #1 in line — first to arrive.";
+          } else if (pos === 2) {
+            queueCaption.textContent = "You're #2 in line — right behind 1 other.";
+          } else {
+            queueCaption.textContent = `You're #${pos} in line — right behind ${pos - 1} others.`;
+          }
+
+          queueVisual.classList.remove("is-joined");
+          void queueVisual.offsetWidth;
+          queueVisual.classList.add("is-joined");
+        }
       } catch (_) {
         statusEl.textContent = "Something went wrong. Please try again.";
         statusEl.classList.add("is-error");

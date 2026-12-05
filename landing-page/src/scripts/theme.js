@@ -13,7 +13,7 @@
       const val = localStorage.getItem(STORAGE_KEY);
       if (val === "light" || val === "dark" || val === "system") return val;
     } catch (_) {}
-    return "system";
+    return "light";
   }
 
   function resolveTheme(pref) {

@@ -45,7 +45,7 @@
   height: 400px;
   top: 140px;
   right: 8%;
-  background: #EDCFFF;
+  background: var(--feature-2-panel);
   animation: fractal-drift-2 16s ease-in-out infinite;
 }
 
@@ -54,8 +54,12 @@
   height: 380px;
   bottom: 40px;
   left: 34%;
-  background: #D0D2FF;
+  background: var(--feature-1-panel);
   animation: fractal-drift-3 18s ease-in-out infinite;
+}
+
+[data-theme="dark"] .fractal-orb {
+  opacity: 0.45;
 }
 
 /* Vertical Fluted / Fractal Glass Ribs */
@@ -74,6 +78,16 @@
   mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.5) 70%, transparent 100%);
   -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.5) 70%, transparent 100%);
   animation: fractal-ribs-shift 20s linear infinite;
+}
+
+[data-theme="dark"] .fractal-ribs {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.06) 0px,
+    rgba(255, 255, 255, 0.01) 14px,
+    rgba(83, 194, 255, 0.08) 28px,
+    rgba(255, 255, 255, 0.015) 42px
+  );
 }
 
 @keyframes fractal-drift-1 {
@@ -124,6 +138,12 @@
   overflow: hidden;
 }
 
+[data-theme="dark"] .waitlist-card {
+  background: rgba(24, 38, 58, 0.84);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-float), var(--shadow-card-ring);
+}
+
 /* Subtle interactive fractal sheen inside the card */
 .waitlist-card::before {
   content: "";
@@ -137,6 +157,15 @@
   );
   pointer-events: none;
   z-index: 0;
+}
+
+[data-theme="dark"] .waitlist-card::before {
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 30%),
+    rgba(83, 194, 255, 0.16),
+    rgba(199, 156, 230, 0.10) 45%,
+    transparent 75%
+  );
 }
 
 .waitlist-card > * {
@@ -158,6 +187,12 @@
   text-transform: uppercase;
   color: var(--color-primary);
   margin-bottom: 20px;
+}
+
+[data-theme="dark"] .waitlist-badge {
+  background: rgba(83, 194, 255, 0.14);
+  border-color: rgba(83, 194, 255, 0.30);
+  color: var(--color-link);
 }
 
 .waitlist-title {
@@ -213,7 +248,212 @@
 
 @media (prefers-reduced-motion: reduce) {
   .fractal-orb,
-  .fractal-ribs {
+  .fractal-ribs,
+  .queue-node--1 .queue-person-wrap,
+  .queue-node--2 .queue-person-wrap,
+  .queue-person-wrap--you,
+  .queue-halo,
+  .person-arm-wave {
     animation: none !important;
+  }
+  .waitlist-queue-visual.is-joined .queue-person-wrap--you {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Soothing Waitlist Queue Line Animation (above email placeholder) */
+.waitlist-queue-visual {
+  margin: 24px auto 0;
+  padding: 18px 20px 14px;
+  max-width: 390px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.queue-track {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  max-width: 260px;
+  margin: 0 auto 12px;
+}
+
+.queue-line {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 24px;
+  height: 2px;
+  background: var(--color-border);
+  z-index: 0;
+}
+
+.queue-node {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.queue-person-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.queue-person-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.person-bg--1 { fill: var(--feature-1-panel); }
+.person-bg--2 { fill: var(--feature-2-panel); }
+.person-bg--you { fill: var(--color-accent); }
+
+.person-shirt--1 { fill: var(--feature-1-line); }
+.person-shirt--2 { fill: var(--feature-2-line); }
+.person-shirt--you { fill: #FFFFFF; opacity: 0.92; }
+
+.person-skin { fill: #FDE2C8; }
+.person-skin--2 { fill: #E9B993; }
+.person-hair--1 { fill: #394466; }
+.person-hair--2 { fill: #2D223B; }
+.person-hair--you { fill: #11181C; }
+.person-eye { fill: #11181C; }
+.person-smile { stroke: #11181C; }
+.person-arm-wave { stroke: #FDE2C8; transform-origin: 35px 34px; }
+
+.queue-node--1 .queue-person-wrap {
+  animation: personIdle 4.2s ease-in-out infinite;
+}
+
+.queue-node--2 .queue-person-wrap {
+  animation: personIdle 4.6s ease-in-out 0.8s infinite;
+}
+
+/* Open 3rd spot before submit */
+.queue-slot-empty {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--color-input-placeholder);
+  background: var(--color-surface-elevated);
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-medium);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 260ms ease, transform 260ms ease;
+}
+
+.queue-person-wrap--you {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transform: translateX(42px) scale(0.84);
+  pointer-events: none;
+}
+
+.waitlist-queue-visual.is-joined .queue-slot-empty {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.waitlist-queue-visual.is-joined .queue-person-wrap--you {
+  animation: personWalkIn 1050ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.waitlist-queue-visual.is-joined .person-arm-wave {
+  animation: personWave 1.4s ease-in-out 0.9s 2;
+}
+
+.queue-halo {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  transform: translateX(-50%) scale(1);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.waitlist-queue-visual.is-joined .queue-halo {
+  animation: queueHaloBreathe 3.4s ease-in-out 1s infinite;
+}
+
+.queue-num {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.queue-node--you .queue-num {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.queue-caption {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+@keyframes personIdle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+
+@keyframes personWalkIn {
+  0% {
+    opacity: 0;
+    transform: translateX(42px) translateY(0) scale(0.84);
+  }
+  30% {
+    opacity: 1;
+    transform: translateX(24px) translateY(-4px) scale(0.94);
+  }
+  55% {
+    transform: translateX(10px) translateY(0) scale(1);
+  }
+  75% {
+    transform: translateX(-2px) translateY(-2px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0) scale(1);
+  }
+}
+
+@keyframes personWave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(14deg); }
+  50% { transform: rotate(-8deg); }
+  75% { transform: rotate(12deg); }
+}
+
+@keyframes queueHaloBreathe {
+  0%, 100% {
+    opacity: 0.28;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 0;
+    transform: translateX(-50%) scale(1.55);
   }
 }
