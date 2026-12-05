@@ -99,6 +99,11 @@
   opacity: 0.9;
 }
 
+[data-theme="dark"] .trust-logo-bw {
+  filter: brightness(0) invert(1);
+  opacity: 0.5;
+}
+
 .trust-logo-color {
   position: absolute;
   inset: 0;

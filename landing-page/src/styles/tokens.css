@@ -1,52 +1,19 @@
 /* ==========================================================================
-   Montrack Design System Tokens
-   Source of truth: design.md (v1.0)
+   Montrack Design System Tokens (Light & Dark Mode)
+   Source of truth: design.md (Sections 14, 15, 16, 18, 20, 23)
    ========================================================================== */
 
+/* Shared Brand Layer (never overridden per theme) */
 :root {
-  /* Colours */
-  --color-primary: #0170D1;
-  --color-hero-mid: #017EDD;
-  --color-hero-sky-400: #1091E9;
-  --color-hero-sky-500: #4CB7F7;
-  --color-hero-sky-300: #A0DDFF;
-  --color-hero-sky-100: #DCF3FF;
-  --color-hero-sky-50: #F7FCFF;
-
-  --color-accent: #00A5FF;
-  --color-accent-hover: #0096E8;
-  --color-accent-active: #0087D0;
-  --color-accent-highlight: #53C2FF;
-
-  --color-background: #FFFFFF;
-  --color-surface: #F0F1F3;
-  --color-text-primary: #11181C;
-  --color-text-secondary: #363A40;
-  --color-text-muted: #70757E;
-  --color-text-slate: #62748E;
-  --color-text-on-hero: #FFFFFF;
-  --color-text-on-hero-muted: rgba(255, 255, 255, 0.86);
-  --color-border: #E6E8EB;
-
-  /* Glass & Halos */
-  --color-glass-fill: rgba(255, 255, 255, 0.10);
-  --color-glass-fill-hover: rgba(255, 255, 255, 0.16);
-  --color-glass-border: rgba(255, 255, 255, 0.40);
-  --color-halo-ring: rgba(255, 255, 255, 0.14);
-
-  /* Gradients */
-  --gradient-hero-sky: linear-gradient(
-    180deg,
-    #0170D1 0%,
-    #0170D1 20%,
-    #017EDD 31%,
-    #1091E9 42%,
-    #4CB7F7 52%,
-    #A0DDFF 62%,
-    #DCF3FF 73%,
-    #F7FCFF 83%,
-    #FFFFFF 100%
-  );
+  --brand-primary: #0170D1;
+  --brand-primary-mid: #017EDD;
+  --brand-accent: #00A5FF;
+  --brand-accent-highlight: #53C2FF;
+  --brand-sky-500: #4CB7F7;
+  --brand-sky-300: #A0DDFF;
+  --brand-chart-purple: #BCABEC;
+  --brand-chart-purple-dark: #8061DB;
+  --brand-progress-purple: #A18CE6;
 
   /* Typography */
   --font-family-display: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -55,12 +22,12 @@
   --font-weight-regular: 400;
   --font-weight-medium: 500;
 
-  --text-display: clamp(2.375rem, 1.35rem + 4.2vw, 4rem); /* ~38px -> 64px */
-  --text-body: 1rem;       /* 16px */
-  --text-nav: 0.9375rem;   /* 15px */
-  --text-btn: 0.875rem;    /* 14px */
+  --text-display: clamp(2.375rem, 1.35rem + 4.2vw, 4rem);
+  --text-body: 1rem;
+  --text-nav: 0.9375rem;
+  --text-btn: 0.875rem;
 
-  --leading-display: 1.125; /* 72/64 */
+  --leading-display: 1.125;
   --leading-body: 1.6;
   --tracking-display: -0.04em;
   --tracking-normal: 0;
@@ -90,15 +57,505 @@
   --radius-xl: 24px;
   --radius-full: 9999px;
 
-  /* Shadows & Depth */
-  --shadow-none: none;
-  --shadow-float: 0 20px 50px rgba(1, 60, 130, 0.18);
-  --shadow-halo: 0 0 0 5px rgba(255, 255, 255, 0.14);
-  --shadow-inset-top: inset 0 1px 0 rgba(255, 255, 255, 0.35);
-
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 150ms;
   --duration-base: 250ms;
-  --duration-slow: 450ms;
+  --duration-slow: 600ms;
+
+  /* Shared chart gradient */
+  --gradient-chart-bar: linear-gradient(180deg, #BCABEC 0%, #8061DB 100%);
+}
+
+/* ==========================================================================
+   Light Mode Tokens (Section 14.3 — original design preserved)
+   ========================================================================== */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --color-background: #FFFFFF;
+  --color-surface: #F0F1F3;
+  --color-surface-elevated: #FFFFFF;
+  --color-surface-secondary: #F0F1F3;
+  --color-footer-bg: #FFFFFF;
+  --color-input-bg: #F0F1F3;
+
+  /* Brand Aliases */
+  --color-primary: #0170D1;
+  --color-hero-mid: #017EDD;
+  --color-hero-sky-400: #1091E9;
+  --color-hero-sky-500: #4CB7F7;
+  --color-hero-sky-300: #A0DDFF;
+  --color-hero-sky-100: #DCF3FF;
+  --color-hero-sky-50: #F7FCFF;
+
+  --color-accent: #00A5FF;
+  --color-accent-hover: #0096E8;
+  --color-accent-active: #0087D0;
+  --color-accent-highlight: #53C2FF;
+
+  /* Text */
+  --color-text-primary: #11181C;
+  --color-text-secondary: #363A40;
+  --color-text-muted: #70757E;
+  --color-text-slate: #62748E;
+  --color-text-strong: #394466;
+  --color-text-footer-link: #777C91;
+  --color-text-legal: #9095A5;
+  --color-disabled: #9095A5;
+  --color-input-placeholder: #6B7280;
+  --color-text-on-hero: #FFFFFF;
+  --color-text-on-hero-muted: rgba(255, 255, 255, 0.85);
+  --color-on-hero: #FFFFFF;
+  --color-on-hero-sub: rgba(255, 255, 255, 0.85);
+
+  /* Borders */
+  --color-border: #E6E8EB;
+  --color-input-border: transparent;
+  --color-input-border-accessible: transparent;
+
+  /* Interactive */
+  --color-link: #0170D1;
+  --color-on-accent: #FFFFFF;
+  --color-btn-light-bg: #FFFFFF;
+  --color-btn-light-label: #11181C;
+  --color-focus-ring: #11181C;
+  --color-focus-ring-on-brand: #FFFFFF;
+
+  /* Nav & Glass */
+  --nav-glass-bg: rgba(255, 255, 255, 0.10);
+  --nav-glass-border: rgba(255, 255, 255, 0.40);
+  --nav-glass-bg-sticky: rgba(255, 255, 255, 0.10);
+  --color-glass-fill: rgba(255, 255, 255, 0.10);
+  --color-glass-fill-hover: rgba(255, 255, 255, 0.16);
+  --color-glass-border: rgba(255, 255, 255, 0.40);
+  --color-halo-ring: rgba(255, 255, 255, 0.14);
+
+  /* Hero & Textures */
+  --gradient-hero: linear-gradient(
+    180deg,
+    #0170D1 0%,
+    #0170D1 20%,
+    #017EDD 31%,
+    #1091E9 42%,
+    #4CB7F7 52%,
+    #A0DDFF 62%,
+    #DCF3FF 73%,
+    #F7FCFF 83%,
+    #FFFFFF 100%
+  );
+  --gradient-hero-sky: var(--gradient-hero);
+  --dots-alpha: 0.28;
+  --rings-opacity: 0.30;
+  --arcs-opacity: 1;
+  --clouds-opacity: 1;
+  --clouds-blend: normal;
+
+  /* Features */
+  --feature-1-panel: #D0D2FF;
+  --feature-1-line: #7A7CA4;
+  --feature-2-panel: #EDCFFF;
+  --feature-2-line: #AA8EBB;
+  --feature-3-panel: #B7E6FF;
+  --feature-3-line: #01A5FF;
+
+  /* Footer */
+  --shadow-footer-edge: 0 0 0 0 transparent;
+  --watermark-top: #E6E7EC;
+  --watermark-mid: #F4F5F7;
+  --watermark-bottom: #F9F9FA;
+
+  /* Product UI */
+  --ui-screen-bg: #FFFFFF;
+  --ui-card-bg: #FFFFFF;
+  --ui-progress-track: #E2E4FF;
+  --ui-income: #297A3A;
+  --ui-expense: #924331;
+  --ui-figure: #3B2C6E;
+  --ui-chip-purple-bg: #F9EEFF;
+  --ui-chip-purple-text: #7F668E;
+  --ui-chip-blue-bg: #E5F6FF;
+  --ui-chip-green-bg: #F3FCF3;
+  --ui-chip-orange-bg: #FFF8ED;
+
+  /* Shadows */
+  --shadow-none: none;
+  --shadow-card: 0 8px 30px rgba(17, 24, 28, 0.10);
+  --shadow-float: 0 20px 50px rgba(1, 60, 130, 0.18);
+  --shadow-halo: 0 0 0 5px rgba(255, 255, 255, 0.12);
+  --shadow-inset-top: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  --shadow-panel-edge: inset 0 0 0 1px rgba(0, 0, 0, 0.03);
+  --shadow-card-ring: 0 0 0 0 transparent;
+  --shadow-phone-ring: 0 0 0 0 transparent;
+  --shadow-modal: 0 24px 64px rgba(17, 24, 28, 0.18);
+  --color-overlay: rgba(17, 24, 28, 0.40);
+
+  /* Theme Switcher FAB */
+  --fab-bg: #FFFFFF;
+  --fab-color: #11181C;
+  --fab-border: #E6E8EB;
+  --fab-shadow: 0 10px 28px rgba(17, 24, 28, 0.14);
+  --fab-tooltip-bg: #11181C;
+  --fab-tooltip-color: #FFFFFF;
+}
+
+/* ==========================================================================
+   Dark Mode Tokens (Section 14.4 — exact design.md values)
+   ========================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --color-background: #0B1220;
+  --color-surface: #111C2E;
+  --color-surface-elevated: #18263A;
+  --color-surface-secondary: #1D2D42;
+  --color-footer-bg: #080E19;
+  --color-input-bg: #172438;
+
+  /* Brand Aliases */
+  --color-primary: #0170D1;
+  --color-hero-mid: #016CCA;
+  --color-hero-sky-400: #0263B8;
+  --color-hero-sky-500: #04559D;
+  --color-hero-sky-300: #073460;
+  --color-hero-sky-100: #12344D;
+  --color-hero-sky-50: #111C2E;
+
+  --color-accent: #00A5FF;
+  --color-accent-hover: #33B5FF;
+  --color-accent-active: #0096E8;
+  --color-accent-highlight: #53C2FF;
+
+  /* Text */
+  --color-text-primary: #F5F8FC;
+  --color-text-secondary: #CBD5E1;
+  --color-text-muted: #94A3B8;
+  --color-text-slate: #94A3B8;
+  --color-text-strong: #CBD5E1;
+  --color-text-footer-link: #94A3B8;
+  --color-text-legal: #8494AB;
+  --color-disabled: #64748B;
+  --color-input-placeholder: #94A3B8;
+  --color-text-on-hero: #FFFFFF;
+  --color-text-on-hero-muted: rgba(255, 255, 255, 0.92);
+  --color-on-hero: #FFFFFF;
+  --color-on-hero-sub: rgba(255, 255, 255, 0.92);
+
+  /* Borders */
+  --color-border: #293B52;
+  --color-input-border: #34465C;
+  --color-input-border-accessible: #627A99;
+
+  /* Interactive */
+  --color-link: #53C2FF;
+  --color-on-accent: #0B1220;
+  --color-btn-light-bg: #F5F8FC;
+  --color-btn-light-label: #0B1220;
+  --color-focus-ring: #53C2FF;
+  --color-focus-ring-on-brand: #FFFFFF;
+
+  /* Nav & Glass */
+  --nav-glass-bg: rgba(11, 18, 32, 0.32);
+  --nav-glass-border: rgba(255, 255, 255, 0.22);
+  --nav-glass-bg-sticky: rgba(17, 28, 46, 0.72);
+  --color-glass-fill: rgba(11, 18, 32, 0.32);
+  --color-glass-fill-hover: rgba(17, 28, 46, 0.56);
+  --color-glass-border: rgba(255, 255, 255, 0.22);
+  --color-halo-ring: rgba(255, 255, 255, 0.10);
+
+  /* Hero & Textures */
+  --gradient-hero: linear-gradient(
+    180deg,
+    #0170D1 0%,
+    #0170D1 16%,
+    #016CCA 26%,
+    #0263B8 36%,
+    #04559D 46%,
+    #06447F 56%,
+    #073460 66%,
+    #09223E 78%,
+    #0B1627 90%,
+    #0B1220 100%
+  );
+  --gradient-hero-sky: var(--gradient-hero);
+  --dots-alpha: 0.22;
+  --rings-opacity: 0.22;
+  --arcs-opacity: 0.75;
+  --clouds-opacity: 0.18;
+  --clouds-blend: screen;
+
+  /* Features */
+  --feature-1-panel: #242B63;
+  --feature-1-line: #9DA0F0;
+  --feature-2-panel: #3B2354;
+  --feature-2-line: #C79CE6;
+  --feature-3-panel: #124A74;
+  --feature-3-line: #00A5FF;
+
+  /* Footer */
+  --shadow-footer-edge: inset 0 1px 0 #293B52;
+  --watermark-top: #26384F;
+  --watermark-mid: #162338;
+  --watermark-bottom: rgba(11, 18, 32, 0);
+
+  /* Product UI */
+  --ui-screen-bg: #0D1626;
+  --ui-card-bg: #18263A;
+  --ui-progress-track: #2A2F5C;
+  --ui-income: #4ADE80;
+  --ui-expense: #F87171;
+  --ui-figure: #C9BFFF;
+  --ui-chip-purple-bg: #2A2145;
+  --ui-chip-purple-text: #D8C7FF;
+  --ui-chip-blue-bg: #12344D;
+  --ui-chip-green-bg: #123425;
+  --ui-chip-orange-bg: #3A2A14;
+
+  /* Shadows */
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-float: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --shadow-halo: 0 0 0 5px rgba(255, 255, 255, 0.10);
+  --shadow-inset-top: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  --shadow-panel-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+  --shadow-card-ring: inset 0 0 0 1px #2A3C55;
+  --shadow-phone-ring: inset 0 0 0 1px #3A4E6B;
+  --shadow-modal: 0 32px 80px rgba(0, 0, 0, 0.60);
+  --color-overlay: rgba(3, 10, 22, 0.72);
+
+  /* Theme Switcher FAB */
+  --fab-bg: #18263A;
+  --fab-color: #F5F8FC;
+  --fab-border: #293B52;
+  --fab-shadow: 0 12px 32px rgba(0, 0, 0, 0.50);
+  --fab-tooltip-bg: #F5F8FC;
+  --fab-tooltip-color: #0B1220;
+}
+
+/* ==========================================================================
+   Smooth Theme Transitions (Section 9 / 23.7 — colour/border/shadow only)
+   ========================================================================== */
+html.is-theme-ready body,
+html.is-theme-ready button,
+html.is-theme-ready a,
+html.is-theme-ready input,
+html.is-theme-ready textarea,
+html.is-theme-ready select,
+html.is-theme-ready footer,
+html.is-theme-ready section,
+html.is-theme-ready article {
+  transition:
+    background-color var(--duration-base) ease,
+    color var(--duration-base) ease,
+    border-color var(--duration-base) ease,
+    box-shadow var(--duration-base) ease;
+}
+
+/* ==========================================================================
+   Floating Circular Theme Switcher (Bottom-Right 24px, >= 44x44px)
+   ========================================================================== */
+.theme-switcher-wrap {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9990;
+  display: inline-flex;
+  align-items: center;
+}
+
+.theme-switcher-fab {
+  width: 48px;
+  height: 48px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--fab-border);
+  background-color: var(--fab-bg);
+  color: var(--fab-color);
+  box-shadow: var(--fab-shadow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    background-color var(--duration-base) ease,
+    color var(--duration-base) ease,
+    border-color var(--duration-base) ease,
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.theme-switcher-fab:hover {
+  transform: translateY(-2px);
+}
+
+.theme-switcher-fab:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.theme-switcher-fab:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+.theme-switcher-tooltip {
+  position: absolute;
+  right: 58px;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--fab-tooltip-bg);
+  color: var(--fab-tooltip-color);
+  font-family: var(--font-family-body);
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: var(--shadow-card);
+  transition:
+    opacity var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.theme-switcher-wrap:hover .theme-switcher-tooltip,
+.theme-switcher-fab:focus-visible + .theme-switcher-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+@media (max-width: 767px) {
+  .theme-switcher-wrap {
+    right: 16px;
+    bottom: 16px;
+  }
+  .theme-switcher-tooltip {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.is-theme-ready body,
+  html.is-theme-ready button,
+  html.is-theme-ready a,
+  html.is-theme-ready input,
+  html.is-theme-ready textarea,
+  html.is-theme-ready select,
+  html.is-theme-ready footer,
+  html.is-theme-ready section,
+  html.is-theme-ready article,
+  .theme-switcher-fab,
+  .theme-switcher-tooltip {
+    transition: none !important;
+  }
+  .theme-glitch-overlay,
+  html.is-theme-glitching body {
+    animation: none !important;
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Theme Switch Glitch Effect
+   ========================================================================== */
+html.is-theme-glitching body {
+  animation: themeGlitchShift 320ms steps(2, end);
+}
+
+.theme-glitch-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9989;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 165, 255, 0.10) 0px,
+      rgba(0, 165, 255, 0.10) 2px,
+      transparent 2px,
+      transparent 6px
+    );
+}
+
+.theme-glitch-overlay::before,
+.theme-glitch-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.theme-glitch-overlay::before {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 165, 255, 0.22) 0%,
+    transparent 35%,
+    rgba(83, 194, 255, 0.20) 70%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+}
+
+.theme-glitch-overlay::after {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(1, 112, 209, 0.24) 22%,
+    transparent 24%,
+    transparent 52%,
+    rgba(0, 165, 255, 0.28) 54%,
+    transparent 56%,
+    transparent 78%,
+    rgba(83, 194, 255, 0.22) 80%,
+    transparent 82%
+  );
+}
+
+html.is-theme-glitching .theme-glitch-overlay {
+  animation: themeGlitchOverlay 340ms steps(1, end) forwards;
+}
+
+html.is-theme-glitching .theme-glitch-overlay::before {
+  animation: themeGlitchSliceA 340ms steps(1, end) forwards;
+}
+
+html.is-theme-glitching .theme-glitch-overlay::after {
+  animation: themeGlitchSliceB 340ms steps(1, end) forwards;
+}
+
+@keyframes themeGlitchShift {
+  0% { transform: translate3d(0, 0, 0); filter: none; }
+  20% { transform: translate3d(-4px, 1px, 0); filter: saturate(1.35) contrast(1.06); }
+  40% { transform: translate3d(5px, -1px, 0); filter: hue-rotate(12deg) contrast(1.08); }
+  60% { transform: translate3d(-3px, 0, 0); filter: saturate(1.2); }
+  80% { transform: translate3d(2px, 1px, 0); filter: none; }
+  100% { transform: translate3d(0, 0, 0); filter: none; }
+}
+
+@keyframes themeGlitchOverlay {
+  0% { opacity: 0.95; }
+  25% { opacity: 0.85; }
+  50% { opacity: 0.7; }
+  75% { opacity: 0.4; }
+  100% { opacity: 0; }
+}
+
+@keyframes themeGlitchSliceA {
+  0% { clip-path: inset(12% 0 72% 0); transform: translateX(-10px); }
+  25% { clip-path: inset(48% 0 34% 0); transform: translateX(12px); }
+  50% { clip-path: inset(70% 0 12% 0); transform: translateX(-8px); }
+  75% { clip-path: inset(25% 0 60% 0); transform: translateX(6px); }
+  100% { clip-path: inset(0 0 100% 0); transform: translateX(0); }
+}
+
+@keyframes themeGlitchSliceB {
+  0% { clip-path: inset(60% 0 18% 0); transform: translateX(10px); }
+  30% { clip-path: inset(18% 0 64% 0); transform: translateX(-12px); }
+  60% { clip-path: inset(40% 0 44% 0); transform: translateX(8px); }
+  85% { clip-path: inset(82% 0 6% 0); transform: translateX(-4px); }
+  100% { clip-path: inset(100% 0 0 0); transform: translateX(0); }
 }

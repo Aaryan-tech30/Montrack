@@ -204,7 +204,7 @@ html {
 .legal-draft-notice {
   padding: 16px 20px;
   border-radius: var(--radius-lg);
-  background-color: #F7FCFF;
+  background-color: var(--color-hero-sky-50);
   border: 1px solid #CBE7FA;
   font-size: 0.875rem;
   line-height: 1.55;
@@ -302,7 +302,7 @@ html {
 }
 
 .legal-table th {
-  background-color: #F7FCFF;
+  background-color: var(--color-hero-sky-50);
   color: var(--color-text-primary);
   font-weight: var(--font-weight-medium);
   padding: 12px 16px;

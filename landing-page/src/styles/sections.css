@@ -108,7 +108,7 @@ html {
   margin-bottom: 22px;
   padding: 4px 4px 8px 4px;
   border-radius: 12px;
-  background-color: #EEF2F7;
+  background-color: var(--color-surface-secondary);
 }
 
 .step-graphic-inner {
@@ -116,7 +116,7 @@ html {
   width: 100%;
   height: 100%;
   border-radius: 8px;
-  background-color: #FFFFFF;
+  background-color: var(--color-surface-elevated);
   overflow: hidden;
 }
 
@@ -439,14 +439,14 @@ html {
   height: 290px;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: #FFFFFF;
+  background: var(--color-background);
   filter: blur(74px);
   opacity: 0.94;
   pointer-events: none;
   z-index: 1;
 }
 
-/* Bottom white dissolve hiding box bottom blue edge & bottom of all 3 screens */
+/* Bottom dissolve into page background */
 .download-bottom-fade {
   position: absolute;
   inset: auto 0 0 0;
@@ -460,6 +460,16 @@ html {
   );
   pointer-events: none;
   z-index: 4;
+}
+
+[data-theme="dark"] .download-bottom-fade {
+  background: linear-gradient(
+    180deg,
+    rgba(11, 18, 32, 0) 0%,
+    rgba(11, 18, 32, 0.52) 42%,
+    rgba(11, 18, 32, 0.92) 76%,
+    #0B1220 100%
+  );
 }
 
 .download-content {
@@ -613,12 +623,12 @@ html {
 
 .water-controls {
   position: absolute;
-  right: 20px;
+  left: 20px;
   bottom: 20px;
   z-index: 4;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 8px;
 }
 
@@ -906,7 +916,7 @@ html {
   width: 100%;
   min-height: 52px;
   padding: 4px 4px 4px 18px;
-  background-color: var(--color-surface); /* #F0F1F3 */
+  background-color: var(--color-input-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
   transition:
@@ -916,8 +926,8 @@ html {
 }
 
 .newsletter-pill:focus-within {
-  background-color: var(--color-background);
-  border-color: var(--color-primary);
+  background-color: var(--color-surface-elevated);
+  border-color: var(--color-focus-ring);
   box-shadow: 0 0 0 3px rgba(1, 112, 209, 0.14);
 }
 
@@ -927,7 +937,7 @@ html {
 }
 
 .newsletter-icon {
-  color: #6B7280;
+  color: var(--color-input-placeholder);
   flex-shrink: 0;
 }
 
@@ -944,7 +954,7 @@ html {
 }
 
 .newsletter-input::placeholder {
-  color: #6B7280; /* >= 4.5:1 on #F0F1F3 per design.md Section 13 */
+  color: var(--color-input-placeholder);
 }
 
 .newsletter-submit {
@@ -956,8 +966,8 @@ html {
   padding: 0 20px;
   border: none;
   border-radius: var(--radius-full);
-  background-color: #0077C8; /* WCAG AA contrast with #FFFFFF */
-  color: var(--color-text-on-hero);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
   font-family: var(--font-family-body);
   font-size: 0.875rem;
   font-weight: var(--font-weight-medium);
@@ -972,7 +982,7 @@ html {
 }
 
 .newsletter-submit:hover:not(:disabled) {
-  background-color: #0066AD;
+  background-color: var(--color-accent-hover);
   transform: translateY(-1px);
 }
 

@@ -149,7 +149,7 @@ html {
   text-align: center;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
-  background-color: #F7FCFF;
+  background-color: var(--color-hero-sky-50);
   margin-bottom: 48px;
 }
 
@@ -419,7 +419,7 @@ html {
 .help-article-badge {
   padding: 4px 10px;
   border-radius: var(--radius-full);
-  background-color: #F0F1F3;
+  background-color: var(--color-surface);
 }
 
 .help-article-card-title {
@@ -525,7 +525,7 @@ html {
   margin: 22px 0;
   padding: 16px 20px;
   border-radius: var(--radius-lg);
-  background-color: #F7FCFF;
+  background-color: var(--color-hero-sky-50);
   border: 1px solid #CBE7FA;
   font-size: 0.9375rem;
   line-height: 1.6;
@@ -605,7 +605,7 @@ html {
   margin-top: 72px;
   padding: 48px;
   border-radius: var(--radius-xl);
-  background-color: #F7FCFF;
+  background-color: var(--color-hero-sky-50);
   border: 1px solid #DCEEFB;
   display: flex;
   align-items: center;

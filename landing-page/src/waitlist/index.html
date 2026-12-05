@@ -13,6 +13,11 @@
   <link rel="stylesheet" href="../styles/sections.css" />
   <link rel="stylesheet" href="../styles/footer.css" />
   <link rel="stylesheet" href="../styles/waitlist.css" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#0170D1" />
+  <script>
+    (function(){try{var k="montrack-theme",p=localStorage.getItem(k);if(p!=="light"&&p!=="dark"&&p!=="system")p="system";var d=p==="dark"||(p==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.setAttribute("data-theme",d?"dark":"light");r.setAttribute("data-theme-pref",p);r.style.colorScheme=d?"dark":"light";}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#waitlist-main">Skip to main content</a>
@@ -235,8 +240,8 @@
         <svg class="footer-watermark-svg" width="1115" height="253" viewBox="0 0 1115 253" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Montrack">
           <defs>
             <linearGradient id="footer-logo-base-grad" x1="0" y1="0" x2="0" y2="214.612" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#D8DAE1" />
-              <stop offset="1" stop-color="#FFFFFF" />
+              <stop stop-color="var(--watermark-top)" />
+              <stop offset="1" stop-color="var(--watermark-bottom)" />
             </linearGradient>
             <linearGradient id="footer-logo-metallic-grad" x1="0" y1="0" x2="1115" y2="253" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#9CA3B2" />
@@ -261,5 +266,6 @@
   <script src="../scripts/hero.js" defer></script>
   <script src="../scripts/pages.js" defer></script>
   <script src="/scripts/analytics.js" defer></script>
+  <script src="/scripts/theme.js" defer></script>
 </body>
 </html>

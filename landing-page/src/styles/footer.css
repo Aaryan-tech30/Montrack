@@ -5,7 +5,8 @@
 
 .site-footer {
   width: 100%;
-  background-color: var(--color-background);
+  background-color: var(--color-footer-bg);
+  box-shadow: var(--shadow-footer-edge);
   padding-top: 32px;
   overflow: hidden;
 }
@@ -34,7 +35,7 @@
   font-weight: var(--font-weight-regular);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #394466;
+  color: var(--color-text-strong);
   text-decoration: none;
   border-right: 1px solid var(--color-border);
   transition: color var(--duration-fast) ease, background-color var(--duration-fast) ease;
@@ -45,8 +46,8 @@
 }
 
 .footer-social-link:hover {
-  color: var(--color-primary);
-  background-color: #F7FCFF;
+  color: var(--color-link);
+  background-color: var(--color-hero-sky-50);
 }
 
 .footer-social-link:focus-visible {
@@ -75,13 +76,13 @@
   font-size: 0.875rem; /* 14px */
   font-weight: var(--font-weight-regular);
   line-height: 1.6;
-  color: #656A7F; /* Darkened for WCAG AA per design.md Section 13 */
+  color: var(--color-text-footer-link);
 }
 
 .footer-newsletter-label {
   font-size: 0.875rem;
   font-weight: var(--font-weight-medium);
-  color: #394466;
+  color: var(--color-text-strong);
   margin-bottom: 12px;
 }
 
@@ -93,19 +94,21 @@
   max-width: 361px;
   height: 44px;
   padding: 3px 3px 3px 16px;
-  background-color: var(--color-surface); /* #F0F1F3 */
+  background-color: var(--color-input-bg);
   border: 1px solid transparent;
+  box-shadow: inset 0 0 0 1px var(--color-input-border-accessible);
   border-radius: var(--radius-full);
-  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
 }
 
 .footer-email-pill:focus-within {
-  background-color: var(--color-background);
-  border-color: var(--color-primary);
+  background-color: var(--color-surface-elevated);
+  border-color: var(--color-focus-ring);
+  box-shadow: none;
 }
 
 .footer-email-icon {
-  color: #6B7280;
+  color: var(--color-input-placeholder);
   flex-shrink: 0;
 }
 
@@ -121,7 +124,7 @@
 }
 
 .footer-email-input::placeholder {
-  color: #6B7280; /* WCAG AA per design.md Section 13 */
+  color: var(--color-input-placeholder);
 }
 
 .footer-subscribe-btn {
@@ -134,8 +137,8 @@
   padding: 0 16px;
   border: none;
   border-radius: var(--radius-full);
-  background-color: #0077C8;
-  color: var(--color-text-on-hero);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
   font-family: var(--font-family-body);
   font-size: 0.875rem;
   font-weight: var(--font-weight-medium);
@@ -146,7 +149,7 @@
 }
 
 .footer-subscribe-btn:hover {
-  background-color: #0066AD;
+  background-color: var(--color-accent-hover);
 }
 
 .footer-subscribe-btn:active {
@@ -162,11 +165,11 @@
   margin-top: 8px;
   min-height: 18px;
   font-size: 0.8125rem;
-  color: #656A7F;
+  color: var(--color-text-footer-link);
 }
 
 .footer-newsletter-status.is-error {
-  color: #B42318;
+  color: var(--ui-expense);
 }
 
 /* Right Column: 3 Link Columns + Legal Row */
@@ -189,7 +192,7 @@
   font-weight: var(--font-weight-medium);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #394466;
+  color: var(--color-text-strong);
   margin-bottom: 14px;
 }
 
@@ -202,17 +205,17 @@
   font-size: 0.875rem; /* 14px */
   font-weight: var(--font-weight-regular);
   line-height: 34px; /* 34px pitch per design.md Section 7 */
-  color: #656A7F;
+  color: var(--color-text-footer-link);
   text-decoration: none;
   transition: color var(--duration-fast) ease;
 }
 
 .footer-link:hover {
-  color: #394466;
+  color: var(--color-text-primary);
 }
 
 .footer-link:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -235,13 +238,13 @@
 .footer-copyright {
   font-size: 0.75rem; /* 12px */
   font-weight: var(--font-weight-regular);
-  color: #6E7385; /* WCAG AA per design.md Section 13 */
+  color: var(--color-text-legal);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .footer-legal-link:hover {
-  color: #394466;
+  color: var(--color-text-primary);
 }
 
 /* Bottom Oversized Interactive Logo Watermark */
